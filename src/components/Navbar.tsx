@@ -1,6 +1,7 @@
 import { useState, useEffect } from "react";
 import { motion } from "framer-motion";
 import { Menu, X, Sun, Moon } from "lucide-react";
+import { contactInfo } from "../data";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
@@ -126,7 +127,7 @@ const Navbar = () => {
               whileTap={{ scale: 0.95 }}
               className="btn-primary"
             >
-              <a href="https://cvdesignr.com/p/68dfa3dac5f83" target="_blank">
+              <a href={contactInfo.resume} target="_blank">
                 Get Resume
               </a>
             </motion.button>
@@ -169,7 +170,9 @@ const Navbar = () => {
                   {item.label}
                 </a>
               ))}
-              <button className="btn-primary w-full">Get Resume</button>
+              <button className="btn-primary w-full">
+                <a href={contactInfo.resume}>Get Resume</a>
+              </button>
             </div>
           </motion.div>
         )}

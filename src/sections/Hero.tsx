@@ -27,7 +27,7 @@ const Hero = () => {
     { icon: <Phone />, href: `tel:${contactInfo.phone}`, label: "Phone" },
     {
       icon: <FileText />,
-      href: "https://cvdesignr.com/p/68dfa3dac5f83",
+      href: contactInfo.resume,
       label: "Resume",
     },
   ];

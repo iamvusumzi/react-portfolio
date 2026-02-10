@@ -141,4 +141,5 @@ export const contactInfo = {
   github: "https://github.com/iamvusumzi",
   linkedin: "https://linkedin.com/in/iamvusumzi",
   twitter: "https://x.com/iamvusumzi",
+  resume: "https://cvdesignr.com/p/6977b5b267b30",
 };
