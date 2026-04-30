@@ -1,9 +1,9 @@
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import Navbar from "./components/Navbar";
 import Hero from "./sections/Hero";
+import Services from "./sections/Services";
+import Approach from "./sections/Approach";
 import About from "./sections/About";
-import Experience from "./sections/Experience";
-import Education from "./sections/Education";
 import Projects from "./sections/Projects";
 import Contact from "./sections/Contact";
 import Footer from "./components/Footer";
@@ -20,10 +20,11 @@ function App() {
               element={
                 <>
                   <Hero />
-                  <About />
-                  <Experience />
-                  <Education />
+                  <Services />
+                  <Approach />
+
                   <Projects />
+                  <About />
                   <Contact />
                 </>
               }

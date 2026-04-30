@@ -156,19 +156,19 @@ const Hero = () => {
             </span>
           </h1>
 
-          <div className="h-12 mb-6">
+          <div className="h-12 mb-4 md:mb-6">
             <TypeAnimation
               sequence={[
-                "Software Engineer",
+                "Serverless Backend Engineer",
                 1000,
-                "Full Stack Developer",
+                "AWS Architect",
                 1000,
-                "Tech Enthusiast",
+                "Ex-Amazon · iamvusumzi",
                 1000,
               ]}
               wrapper="span"
               speed={50}
-              className="text-xl md:text-3xl text-gray-600 dark:text-gray-300"
+              className="text-lg md:text-2xl text-gray-600 dark:text-gray-300"
               repeat={Infinity}
             />
           </div>
@@ -179,10 +179,10 @@ const Hero = () => {
             transition={{ delay: 0.4, duration: 0.6 }}
             className="text-base md:text-lg text-gray-500 dark:text-gray-400 max-w-2xl mx-auto mb-6 md:mb-8"
           >
-            I build mission-critical software that scales. Ex-Amazon, I turn
-            complex backend systems into intuitive user experiences using React,
-            Java, and Python—prioritising clean architecture, automated testing,
-            observability, and operational excellence.
+            Ex-Amazon. I build serverless AWS backends — Lambda, SQS, API
+            Gateway — that run reliably without constant intervention. Built
+            with the operational discipline that comes from running systems at
+            scale.
           </motion.p>
 
           <motion.div
@@ -218,7 +218,7 @@ const Hero = () => {
             className="md:hidden inline-flex items-center gap-2 px-5 py-3 rounded-full border border-gray-200 dark:border-gray-700 text-gray-700 dark:text-gray-300 hover:border-primary-600 dark:hover:border-primary-400 hover:text-primary-600 dark:hover:text-primary-400 transition-all duration-200"
           >
             <ArrowDown className="w-4 h-4" />
-            <span className="text-sm font-medium">View Projects</span>
+            <span className="text-sm font-medium">View My Work</span>
           </motion.a>
         </motion.div>
       </div>
@@ -235,7 +235,7 @@ const Hero = () => {
               className="flex items-center flex-col text-gray-400 hover:text-primary-600 dark:hover:text-primary-400 transition-colors"
             >
               <ArrowDown className="text-gray-400" />
-              <span className="mt-1 text-sm font-medium">Projects</span>
+              <span className="mt-1 text-sm font-medium">View My Work</span>
             </a>
           </span>
         </motion.div>

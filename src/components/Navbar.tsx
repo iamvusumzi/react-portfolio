@@ -5,17 +5,18 @@ import { contactInfo } from "../data";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
+  const [activeSection, setActiveSection] = useState("");
   const [isDark, setIsDark] = useState(false);
-  console.log("Navbar render: isDark = " + isDark);
   const navItems = [
     { label: "Home", href: "#home" },
+    { label: "Services", href: "#services" },
+    { label: "Approach", href: "#approach" },
+    { label: "Work", href: "#projects" },
     { label: "About", href: "#about" },
-    { label: "Experience", href: "#experience" },
-    { label: "Projects", href: "#projects" },
     { label: "Contact", href: "#contact" },
   ];
 
+  console.log("Navbar render: activeSection = " + activeSection);
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme");
     const prefersDark = window.matchMedia(
@@ -47,7 +48,6 @@ const Navbar = () => {
     const handleScroll = () => {
       const sections = navItems.map((item) => item.href.substring(1));
       const scrollPosition = window.scrollY + 100;
-
       for (const section of sections) {
         const element = document.getElementById(section);
         if (element) {
@@ -56,6 +56,7 @@ const Navbar = () => {
             scrollPosition >= offsetTop &&
             scrollPosition < offsetTop + offsetHeight
           ) {
+            console.log("Active section: " + section);
             setActiveSection(section);
             break;
           }
@@ -91,6 +92,7 @@ const Navbar = () => {
           <div className="hidden md:flex items-center space-x-6">
             {navItems.map((item) => {
               const sectionId = item.href.substring(1);
+              console.log(` sectionId: ${sectionId}`);
               return (
                 <motion.a
                   key={item.label}
@@ -101,7 +103,7 @@ const Navbar = () => {
                     activeSection === sectionId
                       ? "text-primary-600 dark:text-primary-400"
                       : "text-gray-600 dark:text-gray-300 hover:text-primary-600 dark:hover:text-primary-400"
-                  }`}
+                  } ${sectionId === "home" && "hidden"}`}
                 >
                   {item.label}
                   {activeSection === sectionId && (
@@ -160,7 +162,7 @@ const Navbar = () => {
                 <a
                   key={item.label}
                   href={item.href}
-                  className={`text-lg px-3 py-2 rounded-lg transition-colors duration-200 ${
+                  className={`text-lg px-3 py-2 rounded-lg transition-colors duration-200 ${item.href.substring(1) === "home" ? "hidden" : ""} ${
                     activeSection === item.href.substring(1)
                       ? "bg-primary-50 dark:bg-primary-900/30 text-primary-600 dark:text-primary-400"
                       : "text-gray-600 dark:text-gray-300 hover:bg-gray-100 dark:hover:bg-gray-800"
