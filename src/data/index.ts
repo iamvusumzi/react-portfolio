@@ -1,18 +1,3 @@
-export interface Experience {
-  company: string;
-  role: string;
-  period: string;
-  achievements: string[];
-  tech: string[];
-}
-
-export interface Education {
-  institution: string;
-  degree: string;
-  period: string;
-  description?: string;
-}
-
 export interface Project {
   title: string;
   description: string;
@@ -22,53 +7,47 @@ export interface Project {
   image?: string;
 }
 
-export const experience: Experience[] = [
+export interface service {
+  title: string;
+  description: string;
+  icon?: React.ReactNode;
+}
+
+export type Approach = service;
+
+export const approach: Approach[] = [
   {
-    company: "Amazon Web Services",
-    role: "Software Development Engineer",
-    period: "07/2022 — 03/2024",
-    achievements: [
-      'Modernised & Scaled Legacy Infrastructure: Spearheaded the migration of the core "Service States" feature from a regional Ruby on Rails package to a global, cloud-native Python/Flask architecture, unifying the dashboard experience across all AWS regions.',
-      'Prevented Production Outages: Led the end-to-end delivery of the "Maintenance Events Visibility" system (React/Python), providing operators with proactive alerts and remedial workflows to identify and fix at-risk hosts before availability was impacted.',
-      'Reduced Engineering Support Load: Designed and built the "Workflow Blockage Signaling" feature, which analyzed complex error states and guided customers to self-resolution, significantly reducing the volume of manual support tickets.',
-      "Enhanced System Reliability: Improved critical operational hygiene by refactoring legacy Java logic and implementing automated self-healing fixes for recurring host errors, creating a more predictable and resilient control plane.",
-    ],
-    tech: [
-      "Java",
-      "Python",
-      "Rugby on Rails",
-      "React",
-      "CI/CD",
-      "Linux",
-      "Bash",
-      "JSON Query Language",
-    ],
+    title: "I build with control plane mindset.",
+    description:
+      "Every system I build is designed to be observable, configurable, and self-sufficient. Inspired by my time at Amazon, I treat operational excellence as a first-class concern — not an afterthought. That means structured logging, automated error handling, and configurable behaviour via UI or config, so you're not dependent on an engineer for every operational decision.",
   },
   {
-    company: "University of the Western Cape",
-    role: "Tutor - Statistics Department",
-    period: "09/2021 — 12/2021",
-    achievements: [
-      "Tutored first year students in statistics, improving understanding and problem-solving skills.",
-      "Supported coursework and exam prep in a collaborative learning environment.",
-    ],
-    tech: ["Microsoft Office", "Excel", "WhatsApp"],
+    title: "I own problems end-to-end.",
+    description:
+      "From architecture design to deployment, I take full ownership of what I build. My background spans backend services, cloud infrastructure, frontend interfaces, and operational tooling — so I can move across the stack without dropping context or creating handoff gaps.",
+  },
+  {
+    title: " I work the way production demands.",
+    description:
+      "Clean architecture, unit tested to a high standard, documented, and built for the next engineer. I've been oncall. I know what it costs when systems aren't built with care — and I build accordingly.",
   },
 ];
 
-export const education: Education[] = [
+export const services: service[] = [
   {
-    institution: "University of the Western Cape",
-    degree: "BSc Computer Science",
-    period: "2017 — 2021",
-    description: "Data Structures, Algorithms, Databases, Software Engineering",
+    title: "Serverless Backend Development",
+    description:
+      "I design and build event-driven backend systems on AWS — Lambda, SQS, API Gateway — using Java and Python. Where needed, I extend into the frontend with React and TypeScript, delivering full backend-to-UI solutions built for reliability and low operational overhead.",
   },
   {
-    institution: "Malikhanye Senior Secondary School",
-    degree: "National Senior Certificate",
-    period: "2016 — 2017",
+    title: "Cloud Infrastructure & Integration",
     description:
-      "Distinction in Mathematics, Physical Sciences and Life Sciences",
+      "From Cognito-backed auth flows to RDS data layers and Terraform-managed infrastructure, I wire together the AWS services your product needs to run in production.",
+  },
+  {
+    title: "Operational Resilience & Observability",
+    description:
+      "I build systems with observability baked in — structured logging, automated error handling, and configurable control planes — so your team spends less time firefighting.",
   },
 ];
 
