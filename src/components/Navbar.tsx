@@ -5,17 +5,17 @@ import { contactInfo } from "../data";
 
 const Navbar = () => {
   const [isOpen, setIsOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("home");
+  const [activeSection, setActiveSection] = useState("");
   const [isDark, setIsDark] = useState(false);
   console.log("Navbar render: isDark = " + isDark);
   const navItems = [
-    { label: "Home", href: "#home" },
-    { label: "About", href: "#about" },
     { label: "Experience", href: "#experience" },
     { label: "Projects", href: "#projects" },
+    { label: "About", href: "#about" },
     { label: "Contact", href: "#contact" },
   ];
 
+  console.log("Navbar render: activeSection = " + activeSection);
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme");
     const prefersDark = window.matchMedia(
@@ -104,7 +104,7 @@ const Navbar = () => {
                   }`}
                 >
                   {item.label}
-                  {activeSection === sectionId && (
+                  {activeSection === sectionId && activeSection !== "#home" && (
                     <motion.div
                       layoutId="navbar-indicator"
                       className="absolute bottom-0 left-0 right-0 h-0.5 bg-linear-to-r from-primary-600 to-blue-600"

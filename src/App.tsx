@@ -20,10 +20,10 @@ function App() {
               element={
                 <>
                   <Hero />
-                  <About />
                   <Experience />
                   <Education />
                   <Projects />
+                  <About />
                   <Contact />
                 </>
               }
