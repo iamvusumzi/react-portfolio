@@ -16,7 +16,6 @@ const Navbar = () => {
     { label: "Contact", href: "#contact" },
   ];
 
-  console.log("Navbar render: activeSection = " + activeSection);
   useEffect(() => {
     const savedTheme = localStorage.getItem("theme");
     const prefersDark = window.matchMedia(
@@ -56,7 +55,6 @@ const Navbar = () => {
             scrollPosition >= offsetTop &&
             scrollPosition < offsetTop + offsetHeight
           ) {
-            console.log("Active section: " + section);
             setActiveSection(section);
             break;
           }
@@ -85,14 +83,13 @@ const Navbar = () => {
             aria-label="Go to home"
             className="text-lg md:text-xl font-bold gradient-text tracking-tight opacity-95"
           >
-            iamvusumzi.
+            <span className="font-light">iam</span>vusumzi.
           </motion.a>
 
           {/* Desktop Navigation */}
           <div className="hidden md:flex items-center space-x-6">
             {navItems.map((item) => {
               const sectionId = item.href.substring(1);
-              console.log(` sectionId: ${sectionId}`);
               return (
                 <motion.a
                   key={item.label}
